@@ -3,12 +3,12 @@
 -- All changes via admin panel sync to database and reflect on user side in real-time
 
 -- ==================== ENUMS ====================
-
-CREATE TYPE user_role AS ENUM ('user', 'admin');
-CREATE TYPE game_status AS ENUM ('upcoming', 'live', 'finished', 'cancelled');
-CREATE TYPE bet_status AS ENUM ('Open', 'Won', 'Lost', 'Void', 'Closed');
-CREATE TYPE transaction_status AS ENUM ('pending', 'completed', 'failed', 'cancelled');
-CREATE TYPE transaction_type AS ENUM ('deposit', 'withdrawal', 'bet_placement', 'bet_payout', 'admin_adjustment');
+-- ENUMS already created - skipping to avoid duplicate type errors
+-- CREATE TYPE user_role AS ENUM ('user', 'admin');
+-- CREATE TYPE game_status AS ENUM ('upcoming', 'live', 'finished', 'cancelled');
+-- CREATE TYPE bet_status AS ENUM ('Open', 'Won', 'Lost', 'Void', 'Closed');
+-- CREATE TYPE transaction_status AS ENUM ('pending', 'completed', 'failed', 'cancelled');
+-- CREATE TYPE transaction_type AS ENUM ('deposit', 'withdrawal', 'bet_placement', 'bet_payout', 'admin_adjustment');
 
 -- ==================== USERS TABLE ====================
 CREATE TABLE IF NOT EXISTS users (
@@ -85,10 +85,7 @@ CREATE TABLE IF NOT EXISTS bets (
   bet_date TEXT,
   bet_time TEXT,
   created_at TIMESTAMP DEFAULT NOW(),
-  updated_at TIMESTAMP DEFAULT NOW(),
-  INDEX idx_user_id (user_id),
-  INDEX idx_status (status),
-  INDEX idx_placed_at (placed_at)
+  updated_at TIMESTAMP DEFAULT NOW()
 );
 
 -- ==================== BET SELECTIONS TABLE ====================
@@ -105,10 +102,7 @@ CREATE TABLE IF NOT EXISTS bet_selections (
   outcome TEXT DEFAULT 'pending', -- pending, won, lost
   result BOOLEAN NULL, -- NULL=pending, TRUE=won, FALSE=lost
   created_at TIMESTAMP DEFAULT NOW(),
-  updated_at TIMESTAMP DEFAULT NOW(),
-  INDEX idx_bet_id (bet_id),
-  INDEX idx_game_id (game_id),
-  INDEX idx_outcome (outcome)
+  updated_at TIMESTAMP DEFAULT NOW()
 );
 
 -- ==================== TRANSACTIONS TABLE ====================
@@ -130,11 +124,7 @@ CREATE TABLE IF NOT EXISTS transactions (
   created_at TIMESTAMP DEFAULT NOW(),
   completed_at TIMESTAMP NULL,
   failed_at TIMESTAMP NULL,
-  updated_at TIMESTAMP DEFAULT NOW(),
-  INDEX idx_user_id (user_id),
-  INDEX idx_status (status),
-  INDEX idx_type (type),
-  INDEX idx_created_at (created_at)
+  updated_at TIMESTAMP DEFAULT NOW()
 );
 
 -- ==================== PAYMENTS TABLE ====================
@@ -155,10 +145,7 @@ CREATE TABLE IF NOT EXISTS payments (
   sent_at TIMESTAMP NULL,
   completed_at TIMESTAMP NULL,
   failed_at TIMESTAMP NULL,
-  updated_at TIMESTAMP DEFAULT NOW(),
-  INDEX idx_user_id (user_id),
-  INDEX idx_status (status),
-  INDEX idx_external_reference (external_reference)
+  updated_at TIMESTAMP DEFAULT NOW()
 );
 
 -- ==================== ADMIN LOGS TABLE ====================
@@ -172,11 +159,7 @@ CREATE TABLE IF NOT EXISTS admin_logs (
   changes JSONB, -- What was changed (old values and new values)
   description TEXT,
   ip_address TEXT,
-  created_at TIMESTAMP DEFAULT NOW(),
-  INDEX idx_admin_id (admin_id),
-  INDEX idx_target_id (target_id),
-  INDEX idx_action (action),
-  INDEX idx_created_at (created_at)
+  created_at TIMESTAMP DEFAULT NOW()
 );
 
 -- ==================== BALANCE HISTORY TABLE ====================
@@ -190,9 +173,7 @@ CREATE TABLE IF NOT EXISTS balance_history (
   reason TEXT NOT NULL, -- deposit, withdrawal, bet_loss, bet_win, admin_adjustment
   reference_id UUID, -- Transaction ID or Admin Log ID
   created_by TEXT, -- system, user, admin_name
-  created_at TIMESTAMP DEFAULT NOW(),
-  INDEX idx_user_id (user_id),
-  INDEX idx_created_at (created_at)
+  created_at TIMESTAMP DEFAULT NOW()
 );
 
 -- ==================== SETTINGS TABLE ====================
